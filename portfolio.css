@@ -1,0 +1,508 @@
+:root{
+  --bg:#07122b; /* deep navy */
+  --card:#0f2440; /* slightly lighter */
+  --accent1:#7b2ff7; /* purple */
+  --accent2:#00e0ff; /* aqua */
+  --muted:#9fb0c8;
+  --glass: rgba(255,255,255,0.04);
+  --max-width:1200px;
+}
+
+/* Custom font: Furistric (local first, then self-hosted fallback)
+   Place font files in `fonts/` if you want the self-hosted fallback to work.
+   If you don't have the font files, the browser will fall back to the listed fonts. */
+@font-face{
+  font-family: 'Furistric';
+  src: local('Furistric'), local('Furistric-Regular'),
+       url('./fonts/Furistric.woff2') format('woff2'),
+       url('./fonts/Furistric.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{height:100%}
+body{
+  margin:0;
+  /* Primary: Furistric (if available), then fall back to Inter / system fonts */
+  font-family:'Furistric', Inter, 'Segoe UI', system-ui, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,var(--bg) 0%, #031021 100%);
+  color: #e7f0ff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:16px;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:20px}
+
+/* Fluid type helpers */
+.title{font-size:clamp(26px,4.5vw,44px)}
+body,p{font-size:clamp(15px,1.6vw,18px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;color:var(--accent1);text-decoration:none}
+
+/* Nav */
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+.nav-list a{color:var(--muted);text-decoration:none;font-weight:600}
+.nav-toggle{display:none;background:transparent;border:0;color:var(--muted);font-size:20px;position:absolute;left:20px;top:20px;z-index:1000}
+
+/* Futuristic hover / touch styles for nav items */
+.nav-list a{position:relative;padding:8px 12px;border-radius:10px;overflow:hidden;z-index:1;transition:background-position .38s cubic-bezier(.2,.9,.2,1),color .18s ease,box-shadow .25s ease,transform .15s ease}
+.nav-list a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(123,47,247,0.12), rgba(0,224,255,0.12), rgba(255,111,216,0.06));background-size:200% 100%;background-position:100% 50%;transform:translateZ(0);filter:blur(8px);opacity:0.98;transition:background-position .38s cubic-bezier(.2,.9,.2,1),opacity .25s ease;z-index:-1}
+.nav-list a:hover::before,.nav-list a:focus::before,.nav-list a:active::before{background-position:0 50%}
+.nav-list a:hover,.nav-list a:focus{color:#ffffff;box-shadow:0 10px 30px rgba(123,47,247,0.16),0 4px 16px rgba(0,224,255,0.06);transform:translateY(-3px)}
+.nav-list a:focus{outline:2px solid rgba(0,224,255,0.12);outline-offset:4px}
+
+/* Touch-specific: make active feel immediate on devices without hover */
+@media (hover: none) {
+  .nav-list a{transition:transform .06s linear}
+  .nav-list a:active{background-position:0 50%;color:#fff;box-shadow:0 8px 26px rgba(123,47,247,0.14),0 3px 12px rgba(0,224,255,0.05);transform:translateY(-1px)}
+  .nav-list a::before{background-position:100% 50%}
+  .nav-list a:active::before{background-position:0 50%}
+}
+
+/* Hero */
+.hero{padding:48px 0}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(220px,360px);gap:28px;align-items:center}
+.title{margin:0;color:var(--accent2)}
+.subtitle{color:var(--muted);margin:8px 0}
+.tagline{max-width:560px;color:var(--muted);line-height:1.5}
+.hero-ctas{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;border:1px solid transparent;font-weight:700;min-height:44px;line-height:1}
+.btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#021;box-shadow:0 6px 28px rgba(123,47,247,0.14)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+.social{list-style:none;padding:0;margin:16px 0 0;display:flex;gap:8px}
+.social a{color:var(--muted);display:inline-flex}
+
+/* Contact buttons inline container: no gap between buttons and equal font size */
+.contact-buttons{display:inline-flex;gap:0;align-items:center}
+.contact-buttons .btn{margin-left:8px;padding:10px 14px;font-size:15px}
+.contact-buttons .btn#githubBtn{font-size:15px}
+
+/* Avatar with futuristic ring */
+.avatar{position:relative;width:240px;height:240px;border-radius:50%;padding:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent}
+
+/* Animated, rotating background ring behind avatar image */
+.avatar::before{content:"";position:absolute;left:-25%;top:-25%;width:150%;height:150%;background:conic-gradient(from 180deg,#7b2ff7,#ff6fd8,#00e0ff,#7b2ff7);transform-origin:center center;z-index:0;filter:blur(14px);opacity:0.95;animation:none !important}
+.avatar::after{content:"";position:absolute;inset:8px;border-radius:50%;background:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(255,255,255,0.02));z-index:1;pointer-events:none}
+.avatar img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#ffffff10;padding:0;border:none;cursor:pointer;transition:none !important;box-shadow:none !important;transform:none !important;animation:none !important}
+
+/* Remove glow/animation from the avatar image: no box-shadow or transform */
+.avatar img.glow{box-shadow:none !important;transform:none !important}
+
+@keyframes avatar-spin{to{transform:rotate(360deg)}}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .avatar::before{animation:none}
+}
+
+/* Sections */
+section{padding:48px 0}
+/* Pull the Skills section slightly closer to the Hero (reduces vertical gap) */
+#skills{padding-top:24px;padding-bottom:40px}
+/* Pull the Achievements section slightly closer to preceding content */
+#achievements{padding-top:24px;padding-bottom:40px}
+/* Pull contact content slightly up so its left column aligns with the divider */
+.contact{padding-top:28px}
+h2{color:var(--accent1);margin:0 0 12px}
+p{color:var(--muted)}
+
+/* Section separator */
+.section-sep{border:0;height:1px;margin:10px 0 18px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);opacity:0.9}
+
+/* Skill grid — futuristic cards */
+.skill-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.skill{
+  position: relative;
+  padding: 16px 12px;
+  border-radius: 12px;
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--muted);
+  text-align:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 22px rgba(6,16,40,0.08);
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s, border-color .22s, background .3s;
+}
+
+.skill::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(123,47,247,0.18), rgba(0,224,255,0.12));
+  filter: blur(12px);
+  opacity: .4;
+  transform: scale(1.08);
+  transition: opacity .35s, transform .35s;
+  pointer-events: none;
+}
+
+.skill::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:10px;
+  background:linear-gradient(120deg, rgba(0,224,255,0.06), rgba(123,47,247,0.18), rgba(0,224,255,0.06));
+  background-size:220% 220%;
+  opacity:0;
+  filter: blur(0);
+  transform:scale(0.96);
+  transition:opacity .3s, transform .3s;
+  animation:skillSweep 4s linear infinite;
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+
+.skill > *{ position: relative; z-index: 1 }
+
+.skill:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 46px rgba(12,20,80,0.28);
+  border-color: rgba(0,224,255,0.35);
+  background: radial-gradient(circle at 20% 20%, rgba(0,224,255,0.18), transparent 45%), radial-gradient(circle at 80% 0%, rgba(123,47,247,0.18), transparent 40%), linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+}
+
+.skill:hover::before{
+  opacity:.95;
+  transform:scale(1.2);
+}
+
+.skill:hover::after{
+  opacity:1;
+  transform:scale(1);
+}
+
+.skill .skill-label{font-weight:700;letter-spacing:0.2px}
+
+@media (prefers-reduced-motion: reduce){
+  .skill, .skill::before, .skill::after{ transition: none; transform: none; animation:none }
+}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.project{background:var(--card);padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center}
+.project-media{width:120px;height:119px;border-radius:8px;background:linear-gradient(135deg,#06213a,#08304a);flex:0 0 auto}
+.project-body h3{margin:0 0 6px}
+
+/* Project card layout for small screens */
+@media (max-width:720px){
+  .project{flex-direction:column;align-items:stretch}
+  .project-media{width:100%;height:160px}
+}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start}
+.contact-form{background:var(--card);padding:16px;border-radius:12px}
+.contact-form label{display:block;margin-bottom:10px;color:var(--muted)}
+.contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)}
+.form-actions{text-align:right}
+
+.contact .container > div:first-child{margin-top:-69px}
+@media (max-width:880px){
+  .contact .container > div:first-child{margin-top:0}
+}
+
+/* When the form should appear below the contact info, span full width */
+.contact-grid .contact-form.below{grid-column:1 / -1;margin-top:153px}
+
+/* Footer */
+.site-footer{padding:20px 0;background:transparent;color:var(--muted);text-align:center}
+
+/* Responsive */
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:20px;text-align:center}
+  .avatar{margin:0 auto;width:200px;height:200px}
+  .contact-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .nav-list{display:none}
+  .nav-toggle{display:inline-block}
+  .container{padding:16px}
+  .title{text-align:center}
+}
+
+@media(max-width:768px){
+  .nav-list{position:fixed;top:0;left:-100%;width:80%;max-width:300px;height:100vh;background:var(--card);flex-direction:column;justify-content:flex-start;align-items:flex-start;transition:left 0.3s ease;z-index:100;padding:80px 20px 20px;box-shadow:5px 0 30px rgba(0,0,0,0.2);margin:0}
+  .nav-list.active{left:0}
+  .nav-toggle{display:block;position:fixed;left:20px;top:20px;z-index:1000}
+  .nav-list a{font-size:16px;padding:12px 16px;display:block;width:100%;text-align:left;border-radius:6px;margin:4px 0}
+  .header-inner{justify-content:center;position:relative;min-height:60px}
+}
+
+/* Mobile nav open state */
+.nav.open .nav-list{display:flex;flex-direction:column;position:absolute;top:64px;right:20px;background:linear-gradient(180deg, rgba(7,18,40,0.96), rgba(3,8,20,0.96));padding:12px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+.nav.open .nav-list a{padding:10px 12px}
+
+/* Small animations */
+.hero,section,footer{opacity:0;transform:translateY(12px);animation:fadeUp .6s forwards ease}
+.hero{animation-delay:.05s}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* Slide-in helpers for cards/elements when entering viewport */
+.slide-left, .slide-right, .slide-up{opacity:0;will-change:transform,opacity}
+.slide-left{transform:translateX(-22px)}
+.slide-right{transform:translateX(22px)}
+.slide-up{transform:translateY(12px)}
+
+.in-view{opacity:1;transform:none;transition:transform .64s cubic-bezier(.2,.9,.2,1),opacity .54s cubic-bezier(.2,.9,.2,1)}
+
+@media (prefers-reduced-motion: reduce){
+  .slide-left, .slide-right, .slide-up, .in-view{transition:none !important;transform:none !important;opacity:1 !important}
+}
+
+/* placeholder media */
+.placeholder{display:block;background:linear-gradient(90deg,#c1b8d3,#07243a);min-height:120px;border-radius:8px}
+
+/* small helpers */
+.container.pad{padding:48px}
+
+/* Styled horizontal rule used between main sections */
+.section-divider{border:0;height:2px;margin:28px 0;display:block;border-radius:2px;background:linear-gradient(90deg, rgba(123,47,247,0), rgba(123,47,247,0.9) 25%, rgba(0,224,255,0.9) 50%, rgba(255,111,216,0.9) 75%, rgba(123,47,247,0));box-shadow:0 6px 18px rgba(123,47,247,0.12),0 2px 8px rgba(0,224,255,0.06);}
+.section-divider[aria-hidden="true"]{pointer-events:none}
+
+/* Achievements grid + futuristic card styles */
+
+.achievements-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  margin-top: 18px;
+  /* Make grid rows equal height so cards align */
+  grid-auto-rows: 1fr;
+}
+
+.achievement-card{
+  position: relative;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 30px rgba(31, 58, 139, 0.08), inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px) saturate(120%);
+  transition: transform .25s cubic-bezier(.2,.9,.2,1), box-shadow .25s, border-color .25s;
+  overflow: hidden;
+  /* make each card a column flexbox so CTA can stick to bottom */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.achievement-card::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(from 120deg at 50% 50%, rgba(107,115,255,0.22), rgba(0,212,255,0.18), rgba(107,115,255,0.12));
+  z-index: 0;
+  filter: blur(14px);
+  opacity: .6;
+  transform: translateZ(0);
+}
+
+@keyframes skillSweep{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.achievement-card::after{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:10px;
+  border:1px solid rgba(0,224,255,0.08);
+  background:linear-gradient(140deg, rgba(0,224,255,0.04), rgba(123,47,247,0.08), rgba(0,224,255,0.04));
+  background-size:200% 200%;
+  opacity:0;
+  transform:scale(0.97);
+  transition:opacity .3s, transform .3s, border-color .3s;
+  animation:achievementGlint 5s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.achievement-card > *{ position: relative; z-index: 1; }
+
+.achievement-card h3{
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  color: #eaf3ff;
+}
+
+
+.achievement-card p{
+  margin: 0 0 12px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.achievement-card .card-link{
+  display: inline-block;
+  /* slightly reduced (initial-like) sizing for certificate buttons */
+  padding: 6px 73px;
+  border-radius: 8px;
+  text-align: center;
+  color: #001224;
+  background: linear-gradient(90deg,#a39bff,#6ce7ff);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1;
+  /* push CTA to the bottom of the card so all buttons align */
+  margin-top: auto;
+}
+
+@keyframes achievementGlint{
+  0%{background-position:0% 0%}
+  50%{background-position:100% 100%}
+  100%{background-position:0% 0%}
+}
+
+.achievement-card:hover{
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 22px 60px rgba(12,20,80,0.36), inset 0 1px 0 rgba(255,255,255,0.05);
+  border-color: rgba(0,224,255,0.25);
+}
+
+.achievement-card:hover::after{
+  opacity:1;
+  transform:scale(1);
+  border-color:rgba(0,224,255,0.45);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .achievement-card, .achievement-card::before, .achievement-card::after{ transition: none; transform: none; animation:none }
+}
+
+a{
+  text-decoration: none;
+}
+/* Full-width background container for large SVG/artwork */
+.container-full{
+  background-color: rgb(202, 200, 197);
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  touch-action: none;
+}
+.container-full svg{
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  filter: sepia(20%);
+  /* opacity: 0.1; */
+}
+.cursor-dragon{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:99999;
+  mix-blend-mode:screen;
+  opacity:0.92;
+  transition:opacity .3s ease;
+}
+
+.cursor-dragon svg{
+  width:100%;
+  height:100%;
+  filter:drop-shadow(0 0 25px rgba(0,224,255,0.28)) drop-shadow(0 0 55px rgba(123,47,247,0.25));
+  opacity:0.95;
+}
+
+body.custom-cursor-enabled{cursor:none;}
+
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce){
+  .cursor-dragon{display:none!important;}
+  body.custom-cursor-enabled{cursor:auto;}
+}
+
+/* small accessibility hint for keyboard users to see focus ring on interactive items */
+a:focus, button:focus, input:focus, textarea:focus { outline: 2px solid rgba(0,224,255,0.12); outline-offset: 3px }
+/* Mobile menu button styles */
+/* Nav */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.nav-list a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 20px;
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  z-index: 1000;
+}
+
+/* Mobile menu styles */
+@media (max-width: 768px) {
+  .nav-list {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background: var(--card);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    transition: left 0.3s ease;
+    z-index: 100;
+    padding: 80px 20px 20px;
+    box-shadow: 5px 0 30px rgba(0,0,0,0.2);
+    margin: 0;
+  }
+  
+  .nav-list.active {
+    left: 0;
+  }
+  
+  .nav-toggle {
+    display: block;
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    z-index: 1000;
+  }
+  
+  .nav-list a {
+    font-size: 16px;
+    padding: 12px 16px;
+    display: block;
+    width: 100%;
+    text-align: left;
+    border-radius: 6px;
+    margin: 4px 0;
+  }
+  
+  .header-inner {
+    justify-content: center;
+    position: relative;
+    min-height: 60px;
+  }
+}
